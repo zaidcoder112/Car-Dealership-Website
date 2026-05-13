@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Auto Deals - Home</title>
+
+    <link rel="stylesheet" href="cssFile/globalStyles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Elite<span>Auto</span></a>
+
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/inventory.html">Inventory</a></li>
+            <li><a href="pages/services.html">Services</a></li>
+            <li><a href="pages/dashboard.html">Dashboard</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+
+            <li class="dropdown">
+                <a href="#">Account ▼</a>
+                <div class="dropdown-menu">
+                    <a href="pages/login.html">Login</a>
+                    <a href="pages/signup.html">Sign Up</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="page home-page">
+
+        <!-- HERO SECTION -->
+        <div class="hero-section">
+
+            <h1>Find Your Dream Car Today</h1>
+
+            <p>
+                Explore our premium selection of luxury and standard vehicles at unbeatable prices.
+            </p>
+
+            <a href="#inventory" class="link-button lg-button">
+                Browse Inventory
+            </a>
+
+        </div>
+
+        <!-- SEARCH SECTION (E-COMMERCE REQUIREMENT) -->
+        <div class="search-bar">
+
+            <input type="text" placeholder="Search by category">
+
+            <input type="text" placeholder="Search by price">
+
+            <input type="text" placeholder="Advanced search">
+
+        </div>
+
+        <!-- INVENTORY TITLE -->
+        <h2 id="inventory">Our Featured Vehicles</h2>
+
+        <!-- PRODUCT CARDS -->
+        <div class="card-container">
+
+            <div class="card">
+                <img src="sources/image1.png" alt="Sleek Sports Car">
+
+                <div class="card-content">
+                    <h3>2026 Phantom RS</h3>
+                    <div class="card-price">$89,900</div>
+                    <p>Experience the thrill of a sleek modern sports car with unmatched performance.</p>
+                    <button class="sm-button">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="sources/image2.png" alt="Luxury SUV">
+
+                <div class="card-content">
+                    <h3>2026 Summit LX</h3>
+                    <div class="card-price">$75,500</div>
+                    <p>A luxurious modern SUV designed for comfort, space, and off-road capability.</p>
+                    <button class="sm-button">View Details</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="sources/image3.png" alt="Electric Sedan">
+
+                <div class="card-content">
+                    <h3>2026 Voltora EV</h3>
+                    <div class="card-price">$54,200</div>
+                    <p>A futuristic electric sedan offering a range of 400 miles and zero emissions.</p>
+                    <button class="sm-button">View Details</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CART VIEW (E-COMMERCE REQUIREMENT) -->
+        <div class="cart-section">
+
+            <h3>Cart View</h3>
+            <p>Your cart is currently empty</p>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div>
+                <h2>Elite<span>Auto</span></h2>
+                <p>Your trusted partner for premium cars. Visit us to find the perfect vehicle for your lifestyle.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="pages/contact.html">Contact Us</a>
+                <a href="pages/login.html">Login</a>
+            </div>
+
+            <div>
+                <h3>Contact Info</h3>
+                <p>Email: info@eliteauto.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Location: 123 Car Ave, Auto City</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Elite Auto Deals. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+    <script src="jsFile/jsFunctions.js"></script>
+
+</body>
+
+</html>

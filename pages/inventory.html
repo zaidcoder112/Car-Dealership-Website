@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Auto Deals - Inventory</title>
+    <meta name="description" content="Browse our full inventory of luxury, SUV, electric, and standard vehicles at Elite Auto Deals.">
+    <link rel="stylesheet" href="../cssFile/globalStyles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <a href="../index.html">Elite<span>Auto</span></a>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul id="nav-menu">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="inventory.html" class="nav-active">Inventory</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="dropdown">
+                <a href="#">Account ▼</a>
+                <div class="dropdown-menu">
+                    <a href="login.html">Login</a>
+                    <a href="signup.html">Sign Up</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="page inventory-page">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1>Vehicle Inventory</h1>
+            <p>Explore our full lineup of premium, certified, and budget-friendly vehicles.</p>
+        </div>
+
+        <!-- FILTERS BAR -->
+        <div class="inventory-filters">
+
+            <div class="filter-group">
+                <label for="filter-category">Category</label>
+                <select id="filter-category" onchange="filterInventory()">
+                    <option value="all">All Categories</option>
+                    <option value="sports">Sports</option>
+                    <option value="suv">SUV</option>
+                    <option value="electric">Electric</option>
+                    <option value="sedan">Sedan</option>
+                    <option value="truck">Truck</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-price">Max Price</label>
+                <select id="filter-price" onchange="filterInventory()">
+                    <option value="all">Any Price</option>
+                    <option value="30000">Under $30,000</option>
+                    <option value="60000">Under $60,000</option>
+                    <option value="90000">Under $90,000</option>
+                    <option value="999999">$90,000+</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-status">Availability</label>
+                <select id="filter-status" onchange="filterInventory()">
+                    <option value="all">All</option>
+                    <option value="available">Available</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+
+            <div class="filter-group filter-search">
+                <label for="filter-search-input">Search</label>
+                <input type="text" id="filter-search-input" placeholder="Search by name or brand..." oninput="filterInventory()">
+            </div>
+
+        </div>
+
+        <!-- RESULTS META -->
+        <div class="inventory-meta">
+            <span id="result-count">Showing 6 vehicles</span>
+            <button class="sm-button border-button" onclick="resetFilters()">Reset Filters</button>
+        </div>
+
+        <!-- VEHICLE CARDS -->
+        <div class="card-container" id="vehicle-grid">
+
+            <div class="card" data-category="sports" data-price="89900" data-status="available">
+                <img src="../sources/image1.png" alt="2026 Phantom RS">
+                <div class="card-content">
+                    <div class="card-badge badge-sports">Sports</div>
+                    <h3>2026 Phantom RS</h3>
+                    <div class="card-price">$89,900</div>
+                    <p>Sleek modern sports car with 520hp twin-turbo engine and adaptive suspension.</p>
+                    <div class="card-meta">
+                        <span class="status-available">● Available</span>
+                        <span>0–60 mph: 3.2s</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="sm-button" onclick="addToCart('2026 Phantom RS', 89900)">Add to Cart</button>
+                        <button class="sm-button border-button">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="suv" data-price="75500" data-status="pending">
+                <img src="../sources/image2.png" alt="2026 Summit LX">
+                <div class="card-content">
+                    <div class="card-badge badge-suv">SUV</div>
+                    <h3>2026 Summit LX</h3>
+                    <div class="card-price">$75,500</div>
+                    <p>Luxurious 7-seat SUV built for family comfort, off-road capability, and style.</p>
+                    <div class="card-meta">
+                        <span class="status-pending">● Pending</span>
+                        <span>AWD | Panoramic Roof</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="sm-button btn-disabled" disabled>Pending</button>
+                        <button class="sm-button border-button">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="electric" data-price="54200" data-status="available">
+                <img src="../sources/image3.png" alt="2026 Voltora EV">
+                <div class="card-content">
+                    <div class="card-badge badge-electric">Electric</div>
+                    <h3>2026 Voltora EV</h3>
+                    <div class="card-price">$54,200</div>
+                    <p>Futuristic electric sedan with a 400-mile range, zero emissions, and autopilot.</p>
+                    <div class="card-meta">
+                        <span class="status-available">● Available</span>
+                        <span>Range: 400 mi</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="sm-button" onclick="addToCart('2026 Voltora EV', 54200)">Add to Cart</button>
+                        <button class="sm-button border-button">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="sedan" data-price="28500" data-status="available">
+                <img src="../sources/image1.png" alt="2025 Civic Prestige">
+                <div class="card-content">
+                    <div class="card-badge badge-sedan">Sedan</div>
+                    <h3>2025 Civic Prestige</h3>
+                    <div class="card-price">$28,500</div>
+                    <p>Reliable and fuel-efficient sedan perfect for city commuting and long drives.</p>
+                    <div class="card-meta">
+                        <span class="status-available">● Available</span>
+                        <span>35 MPG City</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="sm-button" onclick="addToCart('2025 Civic Prestige', 28500)">Add to Cart</button>
+                        <button class="sm-button border-button">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="truck" data-price="47000" data-status="available">
+                <img src="../sources/image2.png" alt="2026 Titan Pro">
+                <div class="card-content">
+                    <div class="card-badge badge-truck">Truck</div>
+                    <h3>2026 Titan Pro</h3>
+                    <div class="card-price">$47,000</div>
+                    <p>Heavy-duty pickup with a 6.2L V8, 1,500 lb payload, and 12,000 lb tow capacity.</p>
+                    <div class="card-meta">
+                        <span class="status-available">● Available</span>
+                        <span>Tow: 12,000 lbs</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="sm-button" onclick="addToCart('2026 Titan Pro', 47000)">Add to Cart</button>
+                        <button class="sm-button border-button">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="electric" data-price="62000" data-status="available">
+                <img src="../sources/image3.png" alt="2026 ArcLight EV">
+                <div class="card-content">
+                    <div class="card-badge badge-electric">Electric</div>
+                    <h3>2026 ArcLight EV</h3>
+                    <div class="card-price">$62,000</div>
+                    <p>Premium electric crossover with dual-motor AWD, 350-mile range, and fast charging.</p>
+                    <div class="card-meta">
+                        <span class="status-available">● Available</span>
+                        <span>Range: 350 mi</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="sm-button" onclick="addToCart('2026 ArcLight EV', 62000)">Add to Cart</button>
+                        <button class="sm-button border-button">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NO RESULTS -->
+        <div id="no-results" class="no-results hidden">
+            <p>No vehicles match your current filters.</p>
+            <button class="sm-button border-button" onclick="resetFilters()">Clear Filters</button>
+        </div>
+
+        <!-- CART VIEW (E-COMMERCE REQUIREMENT) -->
+        <div class="cart-section">
+            <div class="cart-header">
+                <h3>🛒 Cart</h3>
+                <span id="cart-count" class="cart-badge">0 items</span>
+            </div>
+            <div id="cart-items">
+                <p class="table-empty">Your cart is currently empty.</p>
+            </div>
+            <div id="cart-total" class="cart-total-block hidden">
+                <div class="cart-total-row">
+                    <span>Total:</span>
+                    <span id="cart-total-amount" class="cart-total-price">$0</span>
+                </div>
+                <a href="#" class="link-button lg-button full-width-btn">Proceed to Checkout</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h2>Elite<span>Auto</span></h2>
+                <p>Your trusted partner for premium cars. Visit us to find the perfect vehicle for your lifestyle.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="inventory.html">Inventory</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h3>Contact Info</h3>
+                <p>Email: info@eliteauto.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Location: 123 Car Ave, Auto City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Elite Auto Deals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../jsFile/jsFunctions.js"></script>
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existing = cart.find(i => i.name === name);
+            if (existing) { existing.qty++; } else { cart.push({ name, price, qty: 1 }); }
+            renderCart();
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(i => i.name !== name);
+            renderCart();
+        }
+
+        function renderCart() {
+            const itemsEl = document.getElementById('cart-items');
+            const countEl = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+            const totalAmountEl = document.getElementById('cart-total-amount');
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            countEl.textContent = totalQty + ' item' + (totalQty !== 1 ? 's' : '');
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p class="table-empty">Your cart is currently empty.</p>';
+                totalEl.classList.add('hidden');
+            } else {
+                itemsEl.innerHTML = cart.map(i => `
+                    <div class="cart-item">
+                        <span class="cart-item-name">${i.name} x${i.qty}</span>
+                        <span class="cart-item-price">$${(i.price * i.qty).toLocaleString()}</span>
+                        <button class="tiny-button border-button" onclick="removeFromCart('${i.name}')">Remove</button>
+                    </div>`).join('');
+                totalAmountEl.textContent = '$' + totalPrice.toLocaleString();
+                totalEl.classList.remove('hidden');
+            }
+        }
+
+        function filterInventory() {
+            const cat = document.getElementById('filter-category').value;
+            const price = document.getElementById('filter-price').value;
+            const status = document.getElementById('filter-status').value;
+            const search = document.getElementById('filter-search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('#vehicle-grid .card');
+            let visible = 0;
+            cards.forEach(card => {
+                const matchCat = cat === 'all' || card.dataset.category === cat;
+                const matchPrice = price === 'all' || parseFloat(card.dataset.price) <= parseFloat(price);
+                const matchStatus = status === 'all' || card.dataset.status === status;
+                const matchSearch = search === '' || card.querySelector('h3').textContent.toLowerCase().includes(search);
+                const show = matchCat && matchPrice && matchStatus && matchSearch;
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            document.getElementById('result-count').textContent = `Showing ${visible} vehicle${visible !== 1 ? 's' : ''}`;
+            const noResults = document.getElementById('no-results');
+            visible === 0 ? noResults.classList.remove('hidden') : noResults.classList.add('hidden');
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-category').value = 'all';
+            document.getElementById('filter-price').value = 'all';
+            document.getElementById('filter-status').value = 'all';
+            document.getElementById('filter-search-input').value = '';
+            filterInventory();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Auto Deals - Dashboard</title>
+    <meta name="description" content="Admin dashboard to manage vehicle stock, analytics, and operations at Elite Auto Deals.">
+    <link rel="stylesheet" href="../cssFile/globalStyles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav>
+        <a href="../index.html">Elite<span>Auto</span></a>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul id="nav-menu">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="inventory.html">Inventory</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="dashboard.html" class="nav-active">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="dropdown">
+                <a href="#">Account ▼</a>
+                <div class="dropdown-menu">
+                    <a href="login.html">Login</a>
+                    <a href="signup.html">Sign Up</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="page dashboard-page">
+
+        <!-- DASHBOARD HEADER -->
+        <div class="dash-header">
+            <div>
+                <h1 class="dashboard-title">Admin Dashboard</h1>
+                <p class="dashboard-text">Manage stock, monitor analytics, and control operations.</p>
+            </div>
+            <div class="dash-header-actions">
+                <button class="sm-button border-button" onclick="openModal('insert-modal')">+ Add Vehicle</button>
+                <span class="dash-date" id="dash-date"></span>
+            </div>
+        </div>
+
+        <!-- KPI STAT CARDS -->
+        <div class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-blue">🚗</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-total">6</div>
+                    <div class="stat-label">Total Vehicles</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-green">✅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-available">4</div>
+                    <div class="stat-label">Available</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-orange">⏳</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-pending">1</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-red">🏷️</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-sold">1</div>
+                    <div class="stat-label">Sold</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CRUD ACTION BUTTONS -->
+        <div class="dashboard-actions">
+            <button class="dash-action-btn" onclick="showSection('stock-section')">📋 View All Stock</button>
+            <button class="dash-action-btn" onclick="openModal('insert-modal')">➕ Insert New Stock</button>
+            <button class="dash-action-btn" onclick="showSection('update-section')">✏️ Update Stock</button>
+            <button class="dash-action-btn" onclick="showSection('delete-section')">🗑️ Delete Stock</button>
+        </div>
+
+        <!-- SEARCH BAR (E-COMMERCE REQUIREMENT) -->
+        <div class="search-section">
+            <h3>Search Vehicles</h3>
+            <div class="dash-search-row">
+                <input type="text" id="dash-search-category" placeholder="Search by category...">
+                <input type="text" id="dash-search-price" placeholder="Max price (e.g. 60000)">
+                <input type="text" id="dash-search-name" placeholder="Search by name...">
+                <button class="sm-button" onclick="dashSearch()">Search</button>
+                <button class="sm-button border-button" onclick="dashReset()">Reset</button>
+            </div>
+        </div>
+
+        <!-- STOCK TABLE (VIEW / DELETE) -->
+        <div id="stock-section" class="dash-section">
+            <h3 class="dash-section-title">Stock Management</h3>
+            <div class="table-container">
+                <table class="table-striped dashboard-table" id="stock-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vehicle</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stock-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- UPDATE SECTION -->
+        <div id="update-section" class="dash-section hidden">
+            <h3 class="dash-section-title">Update Vehicle</h3>
+            <div class="form-container dash-form">
+                <div>
+                    <label for="update-id">Select Vehicle ID</label>
+                    <select id="update-id" onchange="loadUpdateForm()">
+                        <option value="">-- Select --</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="update-name">Vehicle Name</label>
+                    <input type="text" id="update-name" placeholder="e.g. 2026 Phantom RS">
+                </div>
+                <div>
+                    <label for="update-category">Category</label>
+                    <div class="select-container">
+                        <select id="update-category">
+                            <option value="sports">Sports</option>
+                            <option value="suv">SUV</option>
+                            <option value="electric">Electric</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="truck">Truck</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="update-price">Price ($)</label>
+                    <input type="number" id="update-price" placeholder="e.g. 89900">
+                </div>
+                <div>
+                    <label for="update-status">Status</label>
+                    <div class="select-container">
+                        <select id="update-status">
+                            <option value="available">Available</option>
+                            <option value="pending">Pending</option>
+                            <option value="sold">Sold</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="full-width-btn" onclick="updateVehicle()">Save Changes</button>
+                <div id="update-success" class="booking-success hidden">✅ Vehicle updated successfully.</div>
+            </div>
+        </div>
+
+        <!-- DELETE SECTION -->
+        <div id="delete-section" class="dash-section hidden">
+            <h3 class="dash-section-title">Delete Vehicle</h3>
+            <div class="form-container dash-form">
+                <div>
+                    <label for="delete-id">Select Vehicle to Delete</label>
+                    <div class="select-container">
+                        <select id="delete-id">
+                            <option value="">-- Select --</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="full-width-btn border-button" onclick="deleteVehicle()">🗑️ Delete Vehicle</button>
+                <div id="delete-success" class="booking-success hidden">✅ Vehicle deleted.</div>
+            </div>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="dashboard-charts">
+
+            <div class="chart-card">
+                <h3>Stock by Category</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Availability Breakdown</h3>
+                <canvas id="statusChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- CART VIEW (E-COMMERCE REQUIREMENT) -->
+        <div class="cart-section">
+            <div class="cart-header">
+                <h3>🛒 Cart View</h3>
+                <span class="cart-badge">0 items</span>
+            </div>
+            <p class="table-empty">No items in cart. Visit the <a href="inventory.html">Inventory</a> page to add vehicles.</p>
+        </div>
+
+    </div>
+
+    <!-- INSERT MODAL -->
+    <div id="insert-modal" class="modal-overlay hidden" onclick="closeModalOnBg(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Add New Vehicle</h3>
+                <button class="modal-close" onclick="closeModal('insert-modal')">✕</button>
+            </div>
+            <form onsubmit="insertVehicle(event)">
+                <div>
+                    <label for="ins-name">Vehicle Name</label>
+                    <input type="text" id="ins-name" required placeholder="e.g. 2027 Nova GT">
+                </div>
+                <div>
+                    <label for="ins-category">Category</label>
+                    <div class="select-container">
+                        <select id="ins-category" required>
+                            <option value="sports">Sports</option>
+                            <option value="suv">SUV</option>
+                            <option value="electric">Electric</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="truck">Truck</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="ins-price">Price ($)</label>
+                    <input type="number" id="ins-price" required placeholder="e.g. 45000">
+                </div>
+                <div>
+                    <label for="ins-status">Status</label>
+                    <div class="select-container">
+                        <select id="ins-status">
+                            <option value="available">Available</option>
+                            <option value="pending">Pending</option>
+                            <option value="sold">Sold</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="full-width-btn">Add Vehicle</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h2>Elite<span>Auto</span></h2>
+                <p>Your trusted partner for premium cars.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="inventory.html">Inventory</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h3>Contact Info</h3>
+                <p>Email: info@eliteauto.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Location: 123 Car Ave, Auto City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Elite Auto Deals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../jsFile/jsFunctions.js"></script>
+    <script>
+        // ---- DATA STORE ----
+        let vehicles = [
+            { id: 1, name: '2026 Phantom RS',    category: 'sports',   price: 89900, status: 'available' },
+            { id: 2, name: '2026 Summit LX',      category: 'suv',      price: 75500, status: 'pending'   },
+            { id: 3, name: '2025 EcoHatch',       category: 'sedan',    price: 22000, status: 'sold'      },
+            { id: 4, name: '2026 Voltora EV',     category: 'electric', price: 54200, status: 'available' },
+            { id: 5, name: '2026 Titan Pro',      category: 'truck',    price: 47000, status: 'available' },
+            { id: 6, name: '2026 ArcLight EV',    category: 'electric', price: 62000, status: 'available' },
+        ];
+        let nextId = 7;
+
+        // ---- LIVE DATE ----
+        document.getElementById('dash-date').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+        // ---- RENDER TABLE ----
+        function renderTable(data) {
+            const tbody = document.getElementById('stock-tbody');
+            if (!data) data = vehicles;
+            tbody.innerHTML = data.map(v => `
+                <tr>
+                    <td>${v.id}</td>
+                    <td>${v.name}</td>
+                    <td class="category-badge cat-${v.category}">${v.category}</td>
+                    <td>$${v.price.toLocaleString()}</td>
+                    <td class="status-${v.status}">${v.status.charAt(0).toUpperCase()+v.status.slice(1)}</td>
+                    <td class="action-cell">
+                        <button class="tiny-button" onclick="prefillUpdate(${v.id})">Edit</button>
+                        <button class="tiny-button border-button" onclick="quickDelete(${v.id})">Delete</button>
+                    </td>
+                </tr>`).join('');
+            updateStats();
+            populateSelects();
+        }
+
+        // ---- STATS ----
+        function updateStats() {
+            document.getElementById('stat-total').textContent = vehicles.length;
+            document.getElementById('stat-available').textContent = vehicles.filter(v=>v.status==='available').length;
+            document.getElementById('stat-pending').textContent  = vehicles.filter(v=>v.status==='pending').length;
+            document.getElementById('stat-sold').textContent     = vehicles.filter(v=>v.status==='sold').length;
+            updateCharts();
+        }
+
+        // ---- SELECTS ----
+        function populateSelects() {
+            const opts = vehicles.map(v=>`<option value="${v.id}">${v.id} — ${v.name}</option>`).join('');
+            document.getElementById('update-id').innerHTML = '<option value="">-- Select --</option>' + opts;
+            document.getElementById('delete-id').innerHTML = '<option value="">-- Select --</option>' + opts;
+        }
+
+        // ---- SECTION TOGGLE ----
+        function showSection(id) {
+            ['stock-section','update-section','delete-section'].forEach(s => {
+                document.getElementById(s).classList.toggle('hidden', s !== id);
+            });
+        }
+
+        // ---- SEARCH ----
+        function dashSearch() {
+            const cat   = document.getElementById('dash-search-category').value.toLowerCase();
+            const price = parseFloat(document.getElementById('dash-search-price').value) || Infinity;
+            const name  = document.getElementById('dash-search-name').value.toLowerCase();
+            const filtered = vehicles.filter(v =>
+                (!cat  || v.category.includes(cat)) &&
+                (v.price <= price) &&
+                (!name || v.name.toLowerCase().includes(name))
+            );
+            showSection('stock-section');
+            renderTable(filtered);
+        }
+        function dashReset() {
+            document.getElementById('dash-search-category').value = '';
+            document.getElementById('dash-search-price').value = '';
+            document.getElementById('dash-search-name').value = '';
+            renderTable();
+        }
+
+        // ---- INSERT ----
+        function insertVehicle(e) {
+            e.preventDefault();
+            vehicles.push({
+                id: nextId++,
+                name: document.getElementById('ins-name').value,
+                category: document.getElementById('ins-category').value,
+                price: parseFloat(document.getElementById('ins-price').value),
+                status: document.getElementById('ins-status').value,
+            });
+            e.target.reset();
+            closeModal('insert-modal');
+            renderTable();
+            showSection('stock-section');
+        }
+
+        // ---- UPDATE ----
+        function prefillUpdate(id) {
+            showSection('update-section');
+            document.getElementById('update-id').value = id;
+            loadUpdateForm();
+        }
+        function loadUpdateForm() {
+            const id = parseInt(document.getElementById('update-id').value);
+            const v = vehicles.find(x=>x.id===id);
+            if (!v) return;
+            document.getElementById('update-name').value     = v.name;
+            document.getElementById('update-category').value = v.category;
+            document.getElementById('update-price').value    = v.price;
+            document.getElementById('update-status').value   = v.status;
+        }
+        function updateVehicle() {
+            const id = parseInt(document.getElementById('update-id').value);
+            const v = vehicles.find(x=>x.id===id);
+            if (!v) return;
+            v.name     = document.getElementById('update-name').value;
+            v.category = document.getElementById('update-category').value;
+            v.price    = parseFloat(document.getElementById('update-price').value);
+            v.status   = document.getElementById('update-status').value;
+            renderTable();
+            const el = document.getElementById('update-success');
+            el.classList.remove('hidden');
+            setTimeout(()=>el.classList.add('hidden'), 3000);
+        }
+
+        // ---- DELETE ----
+        function quickDelete(id) {
+            if (!confirm('Delete this vehicle?')) return;
+            vehicles = vehicles.filter(v=>v.id!==id);
+            renderTable();
+        }
+        function deleteVehicle() {
+            const id = parseInt(document.getElementById('delete-id').value);
+            if (!id) return;
+            quickDelete(id);
+            const el = document.getElementById('delete-success');
+            el.classList.remove('hidden');
+            setTimeout(()=>el.classList.add('hidden'), 3000);
+        }
+
+        // ---- MODAL ----
+        function openModal(id)  { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function closeModalOnBg(e) { if (e.target.classList.contains('modal-overlay')) closeModal(e.target.id); }
+
+        // ---- CHARTS ----
+        let categoryChart, statusChart;
+        function updateCharts() {
+            const cats = ['sports','suv','electric','sedan','truck'];
+            const catCounts = cats.map(c=>vehicles.filter(v=>v.category===c).length);
+            const statuses  = ['available','pending','sold'];
+            const stCounts  = statuses.map(s=>vehicles.filter(v=>v.status===s).length);
+
+            if (categoryChart) categoryChart.destroy();
+            if (statusChart)   statusChart.destroy();
+
+            categoryChart = new Chart(document.getElementById('categoryChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Sports','SUV','Electric','Sedan','Truck'],
+                    datasets: [{ label: 'Vehicles', data: catCounts,
+                        backgroundColor: ['#E63946','#457B9D','#2A9D8F','#F4A261','#264653'],
+                        borderRadius: 6 }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+            });
+
+            statusChart = new Chart(document.getElementById('statusChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Available','Pending','Sold'],
+                    datasets: [{ data: stCounts, backgroundColor: ['#2A9D8F','#F4A261','#E63946'], borderWidth: 0 }]
+                },
+                options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+
+        // ---- INIT ----
+        renderTable();
+    </script>
+
+</body>
+</html>

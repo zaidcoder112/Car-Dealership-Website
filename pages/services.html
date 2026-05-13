@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Auto Deals - Services</title>
+    <meta name="description" content="Premium auto services including maintenance, financing, test drives, and trade-in valuations.">
+    <link rel="stylesheet" href="../cssFile/globalStyles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <a href="../index.html">Elite<span>Auto</span></a>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul id="nav-menu">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="inventory.html">Inventory</a></li>
+            <li><a href="services.html" class="nav-active">Services</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="dropdown">
+                <a href="#">Account ▼</a>
+                <div class="dropdown-menu">
+                    <a href="login.html">Login</a>
+                    <a href="signup.html">Sign Up</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="page services-page">
+
+        <div class="page-header">
+            <h1>Our Services</h1>
+            <p>From buying to maintaining — we take care of every step of your automotive journey.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Vehicle Maintenance</h3>
+                <p>Certified technicians handle oil changes, brake checks, engine diagnostics, tire rotations, and full inspections.</p>
+                <ul class="service-list">
+                    <li>Oil &amp; Filter Change</li>
+                    <li>Brake Inspection</li>
+                    <li>Engine Diagnostics</li>
+                    <li>Tire Rotation &amp; Balancing</li>
+                </ul>
+                <a href="#booking" class="link-button sm-button">Book Now</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <h3>Test Drive</h3>
+                <p>Experience any vehicle from our inventory firsthand. Schedule at your convenience — on our lot or at your home.</p>
+                <ul class="service-list">
+                    <li>Same-Day Availability</li>
+                    <li>Extended Road Test</li>
+                    <li>At-Home Delivery Option</li>
+                    <li>Specialist Guided Drive</li>
+                </ul>
+                <a href="#booking" class="link-button sm-button">Schedule Drive</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💳</div>
+                <h3>Financing</h3>
+                <p>Get pre-approved in minutes. We work with 20+ lenders to secure the best rates for your budget.</p>
+                <ul class="service-list">
+                    <li>Instant Pre-Approval</li>
+                    <li>Low APR Options</li>
+                    <li>Flexible Down Payments</li>
+                    <li>Credit Score Guidance</li>
+                </ul>
+                <a href="#booking" class="link-button sm-button">Apply Now</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔄</div>
+                <h3>Trade-In Valuation</h3>
+                <p>Get a fair, transparent market-value offer. Apply your trade-in value directly to your next purchase.</p>
+                <ul class="service-list">
+                    <li>Instant Online Quote</li>
+                    <li>No Obligation Offer</li>
+                    <li>Same-Day Payout</li>
+                    <li>All Makes &amp; Models</li>
+                </ul>
+                <a href="#booking" class="link-button sm-button">Get Quote</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Extended Warranty</h3>
+                <p>Protect your investment with comprehensive packages covering powertrain, electronics, and roadside assistance.</p>
+                <ul class="service-list">
+                    <li>Powertrain Coverage</li>
+                    <li>Electronics Protection</li>
+                    <li>24/7 Roadside Assist</li>
+                    <li>Nationwide Network</li>
+                </ul>
+                <a href="#booking" class="link-button sm-button">Learn More</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Detailing &amp; Cleaning</h3>
+                <p>Professional interior and exterior detailing to keep your car looking showroom-ready.</p>
+                <ul class="service-list">
+                    <li>Full Interior Detail</li>
+                    <li>Exterior Wax &amp; Polish</li>
+                    <li>Paint Correction</li>
+                    <li>Ceramic Coating</li>
+                </ul>
+                <a href="#booking" class="link-button sm-button">Book Now</a>
+            </div>
+
+        </div>
+
+        <h2 class="section-heading">Service Pricing</h2>
+
+        <div class="table-container">
+            <table class="table-striped">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Basic</th>
+                        <th>Standard</th>
+                        <th>Premium</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Oil Change</td><td>$39</td><td>$59</td><td>$89</td></tr>
+                    <tr><td>Brake Service</td><td>$79</td><td>$120</td><td>$180</td></tr>
+                    <tr><td>Full Detailing</td><td>$99</td><td>$159</td><td>$249</td></tr>
+                    <tr><td>Engine Diagnostics</td><td>$49</td><td>$75</td><td>$110</td></tr>
+                    <tr><td>Tire Rotation</td><td>$25</td><td>$40</td><td>$60</td></tr>
+                    <tr><td>Extended Warranty (per year)</td><td>$499</td><td>$799</td><td>$1,199</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="booking" class="services-booking">
+            <h2>Book a Service</h2>
+            <p>Fill in your details and our team will confirm your appointment within 24 hours.</p>
+            <div class="form-container booking-form-container">
+                <form onsubmit="handleServiceBooking(event)">
+                    <div>
+                        <label for="book-name">Full Name</label>
+                        <input type="text" id="book-name" required placeholder="Your full name">
+                    </div>
+                    <div>
+                        <label for="book-email">Email Address</label>
+                        <input type="email" id="book-email" required placeholder="your@email.com">
+                    </div>
+                    <div>
+                        <label for="book-phone">Phone Number</label>
+                        <input type="tel" id="book-phone" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div>
+                        <label for="book-service">Service Type</label>
+                        <div class="select-container">
+                            <select id="book-service" required>
+                                <option value="">Select a service</option>
+                                <option value="maintenance">Vehicle Maintenance</option>
+                                <option value="test-drive">Test Drive</option>
+                                <option value="financing">Financing Consultation</option>
+                                <option value="trade-in">Trade-In Valuation</option>
+                                <option value="warranty">Extended Warranty</option>
+                                <option value="detailing">Detailing &amp; Cleaning</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="book-date">Preferred Date</label>
+                        <input type="date" id="book-date" required>
+                    </div>
+                    <div>
+                        <label for="book-notes">Additional Notes</label>
+                        <textarea id="book-notes" rows="4" placeholder="Any specific requests or vehicle details..."></textarea>
+                    </div>
+                    <button type="submit" class="full-width-btn">Confirm Booking</button>
+                    <div id="booking-success" class="booking-success hidden">
+                        ✅ Booking submitted! We'll contact you within 24 hours.
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h2>Elite<span>Auto</span></h2>
+                <p>Your trusted partner for premium cars.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="inventory.html">Inventory</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h3>Contact Info</h3>
+                <p>Email: info@eliteauto.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Location: 123 Car Ave, Auto City</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Elite Auto Deals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../jsFile/jsFunctions.js"></script>
+    <script>
+        function handleServiceBooking(e) {
+            e.preventDefault();
+            const success = document.getElementById('booking-success');
+            success.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => success.classList.add('hidden'), 5000);
+        }
+    </script>
+</body>
+</html>
